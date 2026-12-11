@@ -13,7 +13,7 @@ export type Mocks = (Mock & ModuleType<unknown>)[];
 export type ModuleMock<T extends (...args: any[]) => any> = Mock<T> & ModuleType<T>;
 export type moduleMockParameter = {
   moduleMock: {
-    mock?: () => Mocks;
+    mock?: () => Mocks | Mocks[number];
     mocks?: Mocks;
     render: (args?: { [key: string]: unknown }) => void;
   };

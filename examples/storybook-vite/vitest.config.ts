@@ -13,7 +13,14 @@ export default defineConfig({
         extends: true,
         plugins: [storybookTest({ configDir: path.join(dirname, '.storybook') })],
         optimizeDeps: {
-          include: ['@storybook/nextjs-vite', '@storybook/addon-docs', '@storybook/addon-a11y'],
+          include: [
+            '@storybook/nextjs-vite',
+            '@storybook/addon-docs',
+            '@storybook/addon-a11y',
+            'msw',
+            'msw/browser',
+            'msw-storybook-addon',
+          ],
         },
         test: {
           name: 'storybook',

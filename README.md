@@ -64,7 +64,12 @@ import { definePreview } from '@storybook/react-vite';
 import addonViteMock from 'storybook-addon-vite-mock';
 
 export default definePreview({
-  addons: [addonDocs(), addonViteMock()],
+  addons: [
+    addonDocs(),
+    addonViteMock(),
+    // Disable the Node info mousemove tracker if not needed:
+    // addonViteMock({ nodeInfo: false }),
+  ],
 });
 ```
 
@@ -167,6 +172,8 @@ addons: [
   {
     name: 'storybook-addon-vite-mock',
     options: {
+      // Optional: limit transformation to matching files
+      // include: ({ id }) => id.includes('/src/'),
       // Exclude files matching specific paths
       exclude: ({ id, code }: { id: string; code: string }) => {
         return id.includes('.stories.');
@@ -194,7 +201,7 @@ addons: [
 | `render(parameters, args?)` | Forces a re-render of the story component, optionally with updated `args`. |
 | `resetMock(parameters)` | Calls `mockReset()` on all mocks registered for the current story. |
 | `clearMock(parameters)` | Calls `mockClear()` on all mocks registered for the current story. |
-| `AddonOptions` | Type definition for plugin options (`exclude`, `excludeFromAst`, `debugPath`). |
+| `AddonOptions` | Type definition for plugin options (`include`, `exclude`, `excludeFromAst`, `debugPath`, `nodeInfo`). |
 
 ---
 

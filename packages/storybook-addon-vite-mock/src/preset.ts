@@ -1,5 +1,5 @@
+import path from 'node:path';
 import type { ViteFinal } from '@storybook/builder-vite';
-import path from 'path';
 import type { Options } from 'storybook/internal/types';
 import type { AddonOptions } from './types.js';
 import { viteMockPlugin } from './vite-plugin/index.js';
@@ -19,6 +19,7 @@ export const viteFinal: ViteFinal = async (config, options) => {
     },
     plugins: [
       viteMockPlugin({
+        include: o.include,
         exclude: ({ id, code }) => {
           if (IGNORED_ID_PATTERNS.some((pattern) => pattern.test(id))) {
             return true;
@@ -44,6 +45,7 @@ export const viteFinal: ViteFinal = async (config, options) => {
               ) || Boolean(o.exclude?.({ id, code }));
           return exclude;
         },
+        excludeFromAst: o.excludeFromAst,
         debugPath: o.debugPath,
       }),
     ],

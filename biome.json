@@ -8,6 +8,7 @@
   "files": {
     "includes": [
       "packages/*/src/**",
+      "packages/*/test/**",
       "examples/*/.storybook/**",
       "examples/*/stories/**",
       "examples/*/*.ts",

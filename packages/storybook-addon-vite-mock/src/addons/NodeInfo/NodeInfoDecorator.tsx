@@ -1,5 +1,4 @@
 import type { Decorator } from '@storybook/react';
-import React from 'react';
 import { useChannel, useEffect } from 'storybook/preview-api';
 import { ADDON_ID } from './types.js';
 
@@ -91,10 +90,14 @@ const handleMouseMove = (e: MouseEvent) => {
   });
 };
 
-export const NodeInfoDecorator: Decorator = (Story) => {
+export const NodeInfoDecorator: Decorator = (Story, context) => {
   const emit = useChannel({});
+  const disabled = Boolean(
+    (context.parameters as { nodeInfo?: { disable?: boolean } })?.nodeInfo?.disable
+  );
 
   useEffect(() => {
+    if (disabled) return;
     currentEmit = emit;
     if (activeListenerCount === 0) {
       document.addEventListener('mousemove', handleMouseMove);
@@ -114,6 +117,6 @@ export const NodeInfoDecorator: Decorator = (Story) => {
         document.removeEventListener('mousemove', handleMouseMove);
       }
     };
-  }, [emit]);
+  }, [emit, disabled]);
   return <Story />;
 };

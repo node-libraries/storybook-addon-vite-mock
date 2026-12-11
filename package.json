@@ -7,7 +7,7 @@
     "storybook": "pnpm --filter storybook-vite storybook",
     "build": "pnpm --filter storybook-addon-vite-mock build",
     "build:all": "pnpm build && pnpm --filter storybook-vite build-storybook",
-    "test": "pnpm build && pnpm --filter storybook-vite test",
+    "test": "pnpm build && pnpm --filter storybook-addon-vite-mock test && pnpm --filter storybook-vite test",
     "lint": "biome check .",
     "lint:fix": "biome check --write ."
   },

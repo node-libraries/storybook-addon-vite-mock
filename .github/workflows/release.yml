@@ -48,7 +48,7 @@ jobs:
         if: steps.check_tag.outputs.exists == 'false'
         uses: pnpm/action-setup@v6
         with:
-          version: 11
+          version: 12
 
       - name: Setup Node.js
         if: steps.check_tag.outputs.exists == 'false'

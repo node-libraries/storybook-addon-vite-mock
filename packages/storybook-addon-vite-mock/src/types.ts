@@ -1,6 +1,7 @@
 import type { Program } from 'acorn';
 
 export type AddonOptions = {
+  include?: ({ id, code }: { id: string; code: string }) => boolean | undefined;
   exclude?: ({ id, code }: { id: string; code: string }) => boolean | undefined;
   excludeFromAst?: ({
     id,
@@ -12,4 +13,5 @@ export type AddonOptions = {
     ast: Program;
   }) => boolean | undefined;
   debugPath?: string;
+  nodeInfo?: boolean;
 };

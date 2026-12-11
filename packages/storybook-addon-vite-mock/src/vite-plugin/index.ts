@@ -1,11 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { generate } from 'astring';
-import fs from 'fs';
-import path from 'path';
 import { SourceMapGenerator } from 'source-map';
-import { fileURLToPath } from 'url';
 import type { Plugin } from 'vite';
 import type { AddonOptions } from '../types.js';
-import { getTopLevelImportNames, isCommonJSWrap, isEsmImport, isProxy, toAst } from './ast.js';
+import {
+  getTopLevelImportNames,
+  hasTopLevelAwait,
+  isCommonJSWrap,
+  isEsmImport,
+  isProxy,
+  toAst,
+} from './ast.js';
 import {
   convertCommonJS,
   convertPrivate,
@@ -37,8 +44,8 @@ export const DEFAULT_IGNORED_PATTERNS: RegExp[] = [
   /\?url/,
   /__vitest_browser__/,
   /[\\/]axe-core[\\/]/,
-  /[\\/]node_modules[\\/](?:@vitejs[\\/]|vite-plugin-|@storybook[\\/]|storybook[\\/]|@vitest[\\/]|vitest[\\/]|storybook-addon-vite-mock[\\/])/,
-  /[\\/]node_modules[\\/]\.pnpm[\\/](?:@storybook\+|storybook@|@vitest\+|vitest@|vite-plugin-storybook|storybook-addon-vite-mock@)/,
+  /[\\/]node_modules[\\/](?:@vitejs[\\/]|vite-plugin-|@storybook[\\/]|storybook[\\/]|@vitest[\\/]|vitest[\\/]|storybook-addon-vite-mock[\\/]|msw[\\/]|msw-storybook-addon[\\/])/,
+  /[\\/]node_modules[\\/]\.pnpm[\\/](?:@storybook\+|storybook@|@vitest\+|vitest@|vite-plugin-storybook|storybook-addon-vite-mock@|msw@|msw-storybook-addon@)/,
   /[\\/]packages[\\/]storybook-addon-vite-mock[\\/]dist[\\/]/,
   /\.stories\.[^.]+$/,
   /[\\/]\.storybook[\\/]/,
@@ -106,7 +113,7 @@ function buildMockInjections(
  * Vite plugin for storybook-addon-vite-mock.
  */
 export const viteMockPlugin = (props?: Options): Plugin => {
-  const { debugPath, exclude, excludeFromAst } = props ?? {};
+  const { debugPath, include, exclude, excludeFromAst } = props ?? {};
 
   if (debugPath) {
     if (fs.existsSync(debugPath)) {
@@ -136,6 +143,7 @@ export const viteMockPlugin = (props?: Options): Plugin => {
         !id.match(/\.(ts|js|tsx|jsx)(\?.*)?$/) ||
         id === VIRTUAL_MOCK_NAME ||
         DEFAULT_IGNORED_PATTERNS.some((pattern) => pattern.test(id)) ||
+        (include && !include({ id, code })) ||
         exclude?.({ id, code })
       ) {
         return null;
@@ -148,7 +156,7 @@ export const viteMockPlugin = (props?: Options): Plugin => {
       const ast = toAst(code, normalizePath);
       if (excludeFromAst?.({ id, code, ast })) return null;
 
-      if (isEsmImport(ast) || isCommonJSWrap(ast) || isProxy(ast)) {
+      if (isEsmImport(ast) || isCommonJSWrap(ast) || isProxy(ast) || hasTopLevelAwait(ast)) {
         return null;
       }
       const name = normalizePath

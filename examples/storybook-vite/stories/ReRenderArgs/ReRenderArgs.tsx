@@ -1,4 +1,4 @@
-import React, { type FC } from 'react';
+import type { FC } from 'react';
 import styled from './ReRenderArgs.module.scss';
 
 interface Props {

@@ -1,5 +1,5 @@
-import { type Program, parse } from 'acorn';
-import { simple } from 'acorn-walk';
+import { type AnyNode, type Program, parse } from 'acorn';
+import { recursive, simple } from 'acorn-walk';
 
 /**
  * Resets AST node locations to 0 for sourcemap generation.
@@ -147,4 +147,30 @@ export function isCommonJSWrap(ast: Program): boolean {
     }
   }
   return false;
+}
+
+/**
+ * Checks if the module contains top-level `await` (outside of any function boundary).
+ */
+export function hasTopLevelAwait(ast: Program): boolean {
+  let found = false;
+  const noop = () => {};
+  recursive<unknown>(ast as AnyNode, undefined, {
+    FunctionDeclaration: noop,
+    FunctionExpression: noop,
+    ArrowFunctionExpression: noop,
+    AwaitExpression() {
+      found = true;
+    },
+    ForOfStatement(node, state, c) {
+      if (node.await) {
+        found = true;
+        return;
+      }
+      c(node.left, state);
+      c(node.right, state);
+      c(node.body, state);
+    },
+  });
+  return found;
 }

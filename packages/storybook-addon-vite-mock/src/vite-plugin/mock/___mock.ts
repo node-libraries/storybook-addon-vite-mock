@@ -66,14 +66,12 @@ const ___createMock = (exp: Record<string, unknown>) => {
 };
 
 const ___createCommonMock = (exp: NodeJS.Module['exports']) => {
-  if (typeof exp !== 'object') return exp;
+  if (exp === null || (typeof exp !== 'object' && typeof exp !== 'function')) return exp;
 
   if (typeof exp === 'function') {
     const func = createFunction(exp.name, exp as AnyFunction);
     Object.setPrototypeOf(func, Object.getPrototypeOf(exp));
-    const prototype = Object.getPrototypeOf(exp);
-    const clonedObject = Object.create(prototype);
-    return Object.assign(clonedObject, exp);
+    return Object.assign(func, exp);
   }
   Object.entries(exp).forEach(([key, original]) => {
     if (typeof original === 'function' && !getSymbol(original as AnyFunction)) {
