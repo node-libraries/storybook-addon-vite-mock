@@ -9,7 +9,7 @@ const config: StorybookConfig = {
     {
       name: "storybook-addon-vite-mock",
       options: {
-        exclude: ({ id }: { id: string[]; code: string }) => {
+        exclude: ({ id }: { id: string; code: string }) => {
           return id.includes(".stories.");
         },
         // debugPath: "tmp",
@@ -20,9 +20,6 @@ const config: StorybookConfig = {
     "@storybook/addon-docs",
     "@storybook/addon-a11y",
     "@storybook/addon-vitest",
-    {
-      name: "@storybook/addon-coverage",
-    },
   ],
   framework: {
     name: "@storybook/nextjs-vite",

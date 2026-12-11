@@ -17,6 +17,13 @@ export default defineConfig({
         plugins: [
           storybookTest({ configDir: path.join(dirname, ".storybook") }),
         ],
+        optimizeDeps: {
+          include: [
+            "@storybook/nextjs-vite",
+            "@storybook/addon-docs",
+            "@storybook/addon-a11y",
+          ],
+        },
         test: {
           name: "storybook",
           browser: {

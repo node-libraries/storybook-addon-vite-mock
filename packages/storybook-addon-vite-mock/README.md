@@ -5,7 +5,7 @@
 [![](https://img.shields.io/npm/dw/storybook-addon-vite-mock)](https://www.npmjs.com/package/storybook-addon-vite-mock)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/node-libraries/storybook-addon-vite-mock)
 
-Provides module mocking functionality like `jest.mock` on Storybook@10
+Provides module mocking functionality like `jest.mock` on Storybook@11
 
 ![](https://raw.githubusercontent.com/ReactLibraries/storybook-addon-module-mock/master/document/image/image01.png)  
 ![](https://raw.githubusercontent.com/ReactLibraries/storybook-addon-module-mock/master/document/image/image02.png)
@@ -49,13 +49,11 @@ If include is omitted, all modules are covered.
   ],
 ```
 
-### Storybook@9 & @storybook/react-vite
+### Storybook@11 & @storybook/react-vite
 
-- .storybook/main.ts
+- `.storybook/main.ts`
 
 ```ts
-import { mergeConfig } from 'vite';
-import { viteMockPlugin } from 'storybook-addon-vite-mock';
 import type { StorybookConfig } from '@storybook/react-vite';
 // import type { StorybookConfig } from "@storybook/nextjs-vite";
 
@@ -63,10 +61,8 @@ const config: StorybookConfig = {
   stories: ['../stories/**/*.mdx', '../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
     '@storybook/addon-onboarding',
-    '@storybook/addon-links',
-    '@storybook/addon-essentials',
     '@chromatic-com/storybook',
-    '@storybook/addon-interactions',
+    '@storybook/addon-docs',
     'storybook-addon-vite-mock', // Add this line
   ],
   framework: {
@@ -76,6 +72,19 @@ const config: StorybookConfig = {
   },
 };
 export default config;
+```
+
+- `.storybook/preview.ts` (CSF 4 `definePreview` — include other preview addons such as `@storybook/addon-docs` if used)
+
+```ts
+import addonDocs from '@storybook/addon-docs';
+import { definePreview } from '@storybook/react-vite';
+// import { definePreview } from '@storybook/nextjs-vite';
+import addonViteMock from 'storybook-addon-vite-mock';
+
+export default definePreview({
+  addons: [addonDocs(), addonViteMock()],
+});
 ```
 
 ### Sample1
@@ -157,7 +166,7 @@ Button.defaultProps = {
 The `mockRestore()` is automatically performed after the Story display is finished.
 
 ```tsx
-import { fn } from '@storybook/test';
+import { fn } from 'storybook/test';
 import { StoryObj } from '@storybook/react';
 import { Button } from './Button';
 import { Test } from './test';

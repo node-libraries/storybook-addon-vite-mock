@@ -4,7 +4,7 @@
 [![license](https://img.shields.io/npm/l/storybook-addon-vite-mock)](https://www.npmjs.com/package/storybook-addon-vite-mock)
 [![downloads](https://img.shields.io/npm/dw/storybook-addon-vite-mock)](https://www.npmjs.com/package/storybook-addon-vite-mock)
 
-Provides module mocking functionality like `jest.mock` on Storybook@10 with Vite.
+Provides module mocking functionality like `jest.mock` on Storybook@11 with Vite.
 
 ![](https://raw.githubusercontent.com/ReactLibraries/storybook-addon-module-mock/master/document/image/image01.png)  
 ![](https://raw.githubusercontent.com/ReactLibraries/storybook-addon-module-mock/master/document/image/image02.png)
@@ -42,7 +42,6 @@ import type { StorybookConfig } from '@storybook/react-vite';
 const config: StorybookConfig = {
   stories: ['../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
   addons: [
-    '@storybook/addon-essentials',
     'storybook-addon-vite-mock', // Add addon here
   ],
   framework: {
@@ -52,6 +51,21 @@ const config: StorybookConfig = {
 };
 
 export default config;
+```
+
+### 3. (Optional) CSF 4 `definePreview` setup in `.storybook/preview.ts`
+
+For type-safe CSF 4 configuration in Storybook 11, register the preview addon in `.storybook/preview.ts` (include any other preview addons you use, such as `@storybook/addon-docs`):
+
+```ts
+import addonDocs from '@storybook/addon-docs';
+import { definePreview } from '@storybook/react-vite';
+// or import { definePreview } from '@storybook/nextjs-vite';
+import addonViteMock from 'storybook-addon-vite-mock';
+
+export default definePreview({
+  addons: [addonDocs(), addonViteMock()],
+});
 ```
 
 ---
@@ -206,14 +220,8 @@ pnpm dev
 # Run Storybook dev server
 pnpm storybook
 
-# Run Storybook test-runner against production build
+# Run Storybook tests with Vitest (@storybook/addon-vitest)
 pnpm test
-
-# Run Storybook test-runner against Storybook dev server (auto start & teardown)
-pnpm test:dev
-
-# Run Storybook test-runner against an already running Storybook instance (port 9001)
-pnpm test:running
 
 # Run ESLint across packages
 pnpm lint

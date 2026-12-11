@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { JSONTree } from 'react-json-tree';
-import { TabWrapper } from 'storybook/internal/components';
+import { AddonPanel } from 'storybook/internal/components';
 import { addons, types, useChannel } from 'storybook/manager-api';
 import { ADDON_ID, TAB_ID } from './types.js';
 import type { Addon_RenderOptions } from 'storybook/internal/types';
@@ -51,9 +51,9 @@ const Panel = () => {
 };
 
 const render = ({ active }: Partial<Addon_RenderOptions>) => (
-  <TabWrapper active={!!active}>
+  <AddonPanel active={!!active}>
     <Panel />
-  </TabWrapper>
+  </AddonPanel>
 );
 
 const Title = () => {

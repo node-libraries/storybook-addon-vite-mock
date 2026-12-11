@@ -27,20 +27,14 @@ Storybook will start at `http://localhost:9001`.
 ### 3. Build Storybook
 
 ```bash
-pnpm storybook:build
+pnpm build-storybook
 ```
 
 ### 4. Run Tests
 
 ```bash
-# Test against built static Storybook
+# Run Storybook tests with Vitest
 pnpm test
-
-# Test against development server (starts dev server automatically, tests, and terminates)
-pnpm test:dev
-
-# Test against currently running Storybook (at http://localhost:9001)
-pnpm storybook:test
 ```
 
 ---
