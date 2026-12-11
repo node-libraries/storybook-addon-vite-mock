@@ -13,5 +13,4 @@ export type AddonOptions = {
     ast: Program;
   }) => boolean | undefined;
   debugPath?: string;
-  nodeInfo?: boolean;
 };

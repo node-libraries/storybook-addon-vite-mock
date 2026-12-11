@@ -68,7 +68,7 @@ const MockWrapper: React.FC<{
       emit(ADDON_ID, []);
     }
   }
-  if (name === '$$mock$$') return <></>;
+  if (name === '$$mock$$') return null;
   return <>{Story(args ? { args } : undefined)}</>;
 };
 

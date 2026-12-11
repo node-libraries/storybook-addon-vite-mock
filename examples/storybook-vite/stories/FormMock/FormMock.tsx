@@ -9,7 +9,7 @@ type Props = Record<string, never>;
 export const FormMock: FC<Props> = () => {
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
-    login(e.currentTarget['user'].value, e.currentTarget['password'].value);
+    login(e.currentTarget.user.value, e.currentTarget.password.value);
   };
 
   return (

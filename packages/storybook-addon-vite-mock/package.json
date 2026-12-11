@@ -19,7 +19,8 @@
     "access": "public"
   },
   "scripts": {
-    "build": "tsc",
+    "dev": "tsc -b -w",
+    "build": "node --input-type=module -e \"import fs from 'node:fs'; fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
     "watch": "tsc -b -w",
     "test": "vitest run"
   },

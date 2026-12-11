@@ -201,7 +201,8 @@ addons: [
 | `render(parameters, args?)` | Forces a re-render of the story component, optionally with updated `args`. |
 | `resetMock(parameters)` | Calls `mockReset()` on all mocks registered for the current story. |
 | `clearMock(parameters)` | Calls `mockClear()` on all mocks registered for the current story. |
-| `AddonOptions` | Type definition for plugin options (`include`, `exclude`, `excludeFromAst`, `debugPath`, `nodeInfo`). |
+| `AddonOptions` | Type definition for plugin options (`include`, `exclude`, `excludeFromAst`, `debugPath`). |
+| `PreviewAddonOptions` | Type definition for CSF 4 preview addon options (`nodeInfo`). |
 
 ---
 

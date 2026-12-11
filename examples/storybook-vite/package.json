@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "dev": "pnpm storybook",
     "storybook": "rimraf node_modules/.cache && storybook dev -p 9001",
     "build-storybook": "storybook build",
     "test": "vitest run"
