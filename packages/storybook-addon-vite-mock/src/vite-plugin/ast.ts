@@ -1,4 +1,4 @@
-import { Program, parse } from 'acorn';
+import { type Program, parse } from 'acorn';
 import { simple } from 'acorn-walk';
 
 /**
@@ -103,8 +103,7 @@ export function isProxy(ast: Program): boolean {
   });
 
   return (
-    exportedLocals.size > 0 &&
-    Array.from(exportedLocals).every((name) => importedLocals.has(name))
+    exportedLocals.size > 0 && Array.from(exportedLocals).every((name) => importedLocals.has(name))
   );
 }
 

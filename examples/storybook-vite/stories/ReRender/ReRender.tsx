@@ -1,14 +1,12 @@
-import React, { FC } from "react";
-import { getMessage } from "./message";
+import type { FC } from 'react';
+import { getMessage } from './message';
 
-interface Props {}
+type Props = Record<string, never>;
 
 /**
  * ReRender
- *
- * @param {Props} { }
  */
-export const ReRender: FC<Props> = ({}) => {
+export const ReRender: FC<Props> = () => {
   const value = getMessage();
   return <div>{value}</div>;
 };

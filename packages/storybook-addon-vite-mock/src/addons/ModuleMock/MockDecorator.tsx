@@ -1,8 +1,9 @@
-import { Decorator } from '@storybook/react';
-import React, { useEffect, useRef, useState } from 'react';
+import type { Decorator } from '@storybook/react';
+import type React from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { STORY_RENDER_PHASE_CHANGED } from 'storybook/internal/core-events';
 import { useChannel } from 'storybook/preview-api';
-import { ADDON_ID, Mocks, moduleMockParameter } from './types.js';
+import { ADDON_ID, type Mocks, type moduleMockParameter } from './types.js';
 
 type InternalModuleMock = moduleMockParameter['moduleMock'] & { __storyId?: string };
 
@@ -20,7 +21,9 @@ const MockWrapper: React.FC<{
     return () => {
       const mocks = ownMocksRef.current;
       if (mocks) {
-        mocks.forEach((mock) => mock.mockRestore());
+        mocks.forEach((mock) => {
+          mock.mockRestore();
+        });
         const currentModuleMock = (params.current as Partial<moduleMockParameter>)?.moduleMock;
         if (currentModuleMock && currentModuleMock.mocks === mocks) {
           currentModuleMock.mocks = undefined;
@@ -57,7 +60,9 @@ const MockWrapper: React.FC<{
           })
         );
       };
-      mocks.forEach((mock) => (mock.__event = () => sendStat()));
+      mocks.forEach((mock) => {
+        mock.__event = () => sendStat();
+      });
       sendStat();
     } else {
       emit(ADDON_ID, []);
@@ -76,12 +81,16 @@ export const MockDecorator: Decorator = (Story, context) => {
     [STORY_RENDER_PHASE_CHANGED]: ({ newPhase, storyId }) => {
       const currentModuleMock = (params.current as Partial<moduleMockParameter>)?.moduleMock;
       if (viewMode !== 'docs' && storyId !== id && currentModuleMock?.mocks) {
-        currentModuleMock.mocks.forEach((mock) => mock.mockRestore());
+        currentModuleMock.mocks.forEach((mock) => {
+          mock.mockRestore();
+        });
         currentModuleMock.mocks = undefined;
       }
       if (newPhase === 'completed' && storyId === id) {
         if (currentModuleMock?.mocks) {
-          currentModuleMock.mocks.forEach((mock) => mock.mockClear());
+          currentModuleMock.mocks.forEach((mock) => {
+            mock.mockClear();
+          });
         }
       }
     },

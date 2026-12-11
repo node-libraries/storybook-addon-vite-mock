@@ -1,19 +1,19 @@
-import React, { FC, useState } from "react";
-import { getMessage } from "./message";
+import { type FC, useState } from 'react';
+import { getMessage } from './message';
 
-interface Props {}
+type Props = Record<string, never>;
 
 /**
  * LibHook
- *
- * @param {Props} { }
  */
-export const LibHook: FC<Props> = ({}) => {
+export const LibHook: FC<Props> = () => {
   const [, reload] = useState({});
   const value = getMessage();
   return (
     <div>
-      <button onClick={() => reload({})}>{value}</button>
+      <button type="button" onClick={() => reload({})}>
+        {value}
+      </button>
     </div>
   );
 };

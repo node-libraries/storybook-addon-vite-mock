@@ -9,7 +9,7 @@ export type ModuleType<T> = {
   __name: string;
 };
 export type Mocks = (Mock & ModuleType<unknown>)[];
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: generic function constraint requires any
 export type ModuleMock<T extends (...args: any[]) => any> = Mock<T> & ModuleType<T>;
 export type moduleMockParameter = {
   moduleMock: {

@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { JSONTree } from 'react-json-tree';
 import { AddonPanel } from 'storybook/internal/components';
-import { addons, types, useChannel } from 'storybook/manager-api';
-import { ADDON_ID, NodeInfo, TAB_ID } from './types.js';
 import type { Addon_RenderOptions } from 'storybook/internal/types';
+import { addons, types, useChannel } from 'storybook/manager-api';
+import { ADDON_ID, type NodeInfo, TAB_ID } from './types.js';
 
 const theme = {
   scheme: 'custom',
@@ -25,20 +25,22 @@ const theme = {
   base0F: '#673ab7',
 };
 
+let nextItemId = 0;
+
 const Panel = () => {
-  const [items, setItems] = useState<NodeInfo[]>([]);
+  const [items, setItems] = useState<{ id: number; info: NodeInfo }[]>([]);
   useChannel({
-    [ADDON_ID]: (item: NodeInfo) => {
-      setItems((items) => [item, ...items].slice(0, 100));
+    [ADDON_ID]: (info: NodeInfo) => {
+      setItems((prev) => [{ id: ++nextItemId, info }, ...prev].slice(0, 100));
     },
   });
 
   return (
     <div>
-      {items.map((item, index) => (
-        <div key={index}>
+      {items.map(({ id, info }) => (
+        <div key={id}>
           <div style={{ padding: '0 4px', color: 'blue', marginTop: '-4px' }}>
-            <JSONTree data={item} theme={theme} />
+            <JSONTree data={info} theme={theme} />
           </div>
           <hr />
         </div>

@@ -20,9 +20,7 @@
   },
   "scripts": {
     "build": "tsc",
-    "watch": "tsc -b -w",
-    "lint": "eslint ./src",
-    "lint:fix": "eslint --fix ./src"
+    "watch": "tsc -b -w"
   },
   "dependencies": {
     "acorn": "^8.15.0",
@@ -35,19 +33,12 @@
     "storybook": "^11.0.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@storybook/builder-vite": "^11.0.4",
     "@storybook/react": "^11.0.4",
     "@types/react": "^19.2.18",
-    "@typescript-eslint/eslint-plugin": "^8.69.0",
-    "@typescript-eslint/parser": "^8.69.0",
-    "eslint": "^10.10.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-import": "^2.32.0",
     "react": "^19.2.8",
     "storybook": "^11.0.4",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.69.0",
     "vite": "^8.3.8"
   },
   "keywords": [

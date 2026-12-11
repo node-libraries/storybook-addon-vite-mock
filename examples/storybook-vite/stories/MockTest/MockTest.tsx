@@ -1,19 +1,20 @@
-import React, { FC, useMemo, useState } from "react";
-interface Props {}
+import { type FC, useMemo, useState } from 'react';
+
+type Props = Record<string, never>;
 
 /**
  * MockTest
- *
- * @param {Props} { }
  */
-export const MockTest: FC<Props> = ({}) => {
+export const MockTest: FC<Props> = () => {
   const [, reload] = useState({});
   const value = useMemo(() => {
-    return "Before";
+    return 'Before';
   }, []);
   return (
     <div>
-      <button onClick={() => reload({})}>{value}</button>
+      <button type="button" onClick={() => reload({})}>
+        {value}
+      </button>
     </div>
   );
 };

@@ -1,9 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
-import { Mock, fn, mocks } from 'storybook/test';
-import { ModuleMock, moduleMockParameter } from '../addons/ModuleMock/types.js';
-import { AnyFunction } from '../vite-plugin/mock/___mock.js';
-import { restoreMock, setMock, getOriginal as _getOriginal } from '../vite-plugin/mock/index.js';
+import { fn, type Mock, mocks } from 'storybook/test';
+import type { ModuleMock, moduleMockParameter } from '../addons/ModuleMock/types.js';
+import type { AnyFunction } from '../vite-plugin/mock/___mock.js';
+import { getOriginal as _getOriginal, restoreMock, setMock } from '../vite-plugin/mock/index.js';
 
 export type StoryParameters = moduleMockParameter | Record<string, unknown>;
 
@@ -15,6 +13,7 @@ const getModuleMockState = (parameters: StoryParameters): moduleMockParameter['m
   return state;
 };
 
+// biome-ignore lint/suspicious/noExplicitAny: generic function constraint requires any
 const hookFn = <T extends (...args: any[]) => any>(hook: (fn1: Mock<T>) => void) => {
   const fnSrc = fn();
   mocks.delete(fnSrc);
@@ -34,6 +33,7 @@ const hookFn = <T extends (...args: any[]) => any>(hook: (fn1: Mock<T>) => void)
   return func as Mock<T> & { originalValue?: unknown };
 };
 
+// biome-ignore lint/suspicious/noExplicitAny: generic function constraint requires any
 export const createMock = <T extends (...args: any[]) => unknown>(module: T): ModuleMock<T> => {
   const fn = hookFn<T>(() => {
     (fn as ModuleMock<T>).__event?.();
@@ -50,10 +50,12 @@ export const createMock = <T extends (...args: any[]) => unknown>(module: T): Mo
   }) as ModuleMock<T>;
 };
 
+// biome-ignore lint/suspicious/noExplicitAny: generic function constraint requires any
 export const getOriginal = <T extends (...args: any[]) => unknown>(module: T): T => {
   return _getOriginal(module as AnyFunction) as T;
 };
 
+// biome-ignore lint/suspicious/noExplicitAny: generic function constraint requires any
 export const getMock = <T extends (...args: any[]) => unknown>(
   parameters: StoryParameters,
   module: T

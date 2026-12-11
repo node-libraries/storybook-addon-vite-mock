@@ -1,17 +1,15 @@
-import { type FC } from "react";
-import login from "./login";
+import type { FC } from 'react';
+import login from './login';
 
-interface Props {}
+type Props = Record<string, never>;
 
 /**
  * FormMock
- *
- * @param {Props} { }
  */
-export const FormMock: FC<Props> = ({}) => {
+export const FormMock: FC<Props> = () => {
   const handleSubmit: React.FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
-    login(e.currentTarget["user"].value, e.currentTarget["password"].value);
+    login(e.currentTarget['user'].value, e.currentTarget['password'].value);
   };
 
   return (
@@ -19,21 +17,11 @@ export const FormMock: FC<Props> = ({}) => {
       <form onSubmit={handleSubmit}>
         <label>
           User:
-          <input
-            type="text"
-            name="user"
-            data-testid="testid"
-            placeholder="User ID"
-          />
+          <input type="text" name="user" data-testid="testid" placeholder="User ID" />
         </label>
         <label>
           Password:
-          <input
-            type="password"
-            name="password"
-            aria-label="password"
-            placeholder="Password"
-          />
+          <input type="password" name="password" aria-label="password" placeholder="Password" />
         </label>
         <button type="submit">Submit</button>
       </form>

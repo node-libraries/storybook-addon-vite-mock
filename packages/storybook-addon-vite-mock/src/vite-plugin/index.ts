@@ -1,17 +1,17 @@
+import { generate } from 'astring';
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
-import { generate } from 'astring';
 import { SourceMapGenerator } from 'source-map';
-import { Plugin } from 'vite';
-import { AddonOptions } from '../types.js';
+import { fileURLToPath } from 'url';
+import type { Plugin } from 'vite';
+import type { AddonOptions } from '../types.js';
 import { getTopLevelImportNames, isCommonJSWrap, isEsmImport, isProxy, toAst } from './ast.js';
 import {
-  DEFAULT,
-  VIRTUAL_MOCK_NAME,
   convertCommonJS,
   convertPrivate,
+  DEFAULT,
   removeExport,
+  VIRTUAL_MOCK_NAME,
 } from './transform.js';
 
 const MOCK_FILE = './mock/___mock.js';
@@ -173,7 +173,10 @@ export const viteMockPlugin = (props?: Options): Plugin => {
         const topLevelImportNames = getTopLevelImportNames(ast);
         const exports = removeExport(ast);
         if (Object.keys(exports).length > 0) {
-          const { insertMockCode, reExportCode } = buildMockInjections(exports, topLevelImportNames);
+          const { insertMockCode, reExportCode } = buildMockInjections(
+            exports,
+            topLevelImportNames
+          );
           const insertMockAst = toAst(insertMockCode.join('\n'));
 
           ast.body.push(...insertMockAst.body);
@@ -189,7 +192,7 @@ export const viteMockPlugin = (props?: Options): Plugin => {
           file: normalizePath,
         });
         const newCode = generate(ast, {
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          // biome-ignore lint/suspicious/noExplicitAny: astring sourceMap typing mismatch
           sourceMap: sourceMapGenerator as any,
         });
 

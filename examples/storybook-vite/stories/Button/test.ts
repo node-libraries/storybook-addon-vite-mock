@@ -1,1 +1,1 @@
-export const Test = () => "Test";
+export const Test = () => 'Test';

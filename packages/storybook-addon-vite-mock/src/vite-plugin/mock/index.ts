@@ -1,4 +1,4 @@
-import type { ___setMock, ___getOriginal, AnyFunction } from './___mock.js';
+import type { ___getOriginal, ___setMock, AnyFunction } from './___mock.js';
 
 export const setMock: ___setMock = (func, custom) => {
   const fn = (globalThis as typeof globalThis & { ___setMock?: ___setMock }).___setMock;

@@ -1,5 +1,5 @@
-import React, { FC } from "react";
-import styled from "./ReRenderArgs.module.scss";
+import React, { type FC } from 'react';
+import styled from './ReRenderArgs.module.scss';
 
 interface Props {
   value: string;

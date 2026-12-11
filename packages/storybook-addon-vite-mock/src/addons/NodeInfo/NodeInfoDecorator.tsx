@@ -1,4 +1,4 @@
-import { Decorator } from '@storybook/react';
+import type { Decorator } from '@storybook/react';
 import React from 'react';
 import { useChannel, useEffect } from 'storybook/preview-api';
 import { ADDON_ID } from './types.js';
@@ -7,8 +7,8 @@ const getDisplayValue = (element: Element) =>
   element instanceof HTMLInputElement
     ? element.value
     : element instanceof HTMLSelectElement
-    ? element.options[element.selectedIndex]?.value
-    : undefined;
+      ? element.options[element.selectedIndex]?.value
+      : undefined;
 
 const getRole = (node: Element) => {
   const tag = node.tagName.toLowerCase();
@@ -75,8 +75,7 @@ const handleMouseMove = (e: MouseEvent) => {
     const element = document.elementFromPoint(mouseX, mouseY);
     if (element !== lastElement) {
       lastElement = element;
-      const item =
-        element &&
+      const item = element &&
         !['html', 'body'].includes(element.tagName.toLowerCase()) && {
           tag: element.tagName,
           role: getRole(element),

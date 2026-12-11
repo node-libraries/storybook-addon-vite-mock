@@ -1,8 +1,8 @@
-import path from 'path';
-import { Options } from 'storybook/internal/types';
-import { AddonOptions } from './types.js';
-import { viteMockPlugin } from './vite-plugin/index.js';
 import type { ViteFinal } from '@storybook/builder-vite';
+import path from 'path';
+import type { Options } from 'storybook/internal/types';
+import type { AddonOptions } from './types.js';
+import { viteMockPlugin } from './vite-plugin/index.js';
 
 const IGNORED_ID_PATTERNS = [
   /[\\/]axe-core[\\/]/,

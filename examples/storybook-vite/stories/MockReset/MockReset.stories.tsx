@@ -1,8 +1,8 @@
-import { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent, waitFor, within } from "storybook/test";
-import { createMock, getMock, resetMock } from "storybook-addon-vite-mock";
-import { action1, action2 } from "./action";
-import { MockReset } from "./MockReset";
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect, userEvent, waitFor, within } from 'storybook/test';
+import { createMock, getMock, resetMock } from 'storybook-addon-vite-mock';
+import { action1, action2 } from './action';
+import { MockReset } from './MockReset';
 
 const meta: Meta<typeof MockReset> = {
   component: MockReset,
@@ -29,7 +29,7 @@ export const Primary: StoryObj<typeof MockReset> = {
       expect(mock1).not.toBeCalled();
       expect(mock2).not.toBeCalled();
     });
-    userEvent.click(await canvas.findByText("Button1"));
+    userEvent.click(await canvas.findByText('Button1'));
     await waitFor(() => {
       expect(mock1).toBeCalled();
       expect(mock2).not.toBeCalled();
@@ -42,7 +42,7 @@ export const Primary: StoryObj<typeof MockReset> = {
       expect(mock2).not.toBeCalled();
     });
 
-    userEvent.click(await canvas.findByText("Button2"));
+    userEvent.click(await canvas.findByText('Button2'));
     await waitFor(() => {
       expect(mock1).not.toBeCalled();
       expect(mock2).toBeCalled();

@@ -223,6 +223,6 @@ pnpm storybook
 # Run Storybook tests with Vitest (@storybook/addon-vitest)
 pnpm test
 
-# Run ESLint across packages
+# Run Biome lint & format check across packages
 pnpm lint
 ```

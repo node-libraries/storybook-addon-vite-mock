@@ -1,5 +1,5 @@
 /* istanbul ignore file */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// biome-ignore lint/suspicious/noExplicitAny: generic function constraint requires any
 export type AnyFunction = (...params: any[]) => any;
 export type ___setMock = typeof ___setMock;
 export type ___getOriginal = typeof ___getOriginal;
@@ -7,7 +7,7 @@ export type ___getOriginal = typeof ___getOriginal;
 const setGlobalFunction = <
   T extends Record<string, AnyFunction>,
   G extends typeof globalThis & T,
-  K extends keyof G
+  K extends keyof G,
 >(
   func: T
 ) => {

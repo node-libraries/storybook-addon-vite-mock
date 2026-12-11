@@ -1,4 +1,4 @@
-import { AssignmentExpression, ExportSpecifier, Pattern, Program, Statement } from 'acorn';
+import type { AssignmentExpression, ExportSpecifier, Pattern, Program, Statement } from 'acorn';
 import { simple } from 'acorn-walk';
 import { toAst } from './ast.js';
 
@@ -9,7 +9,7 @@ export const VIRTUAL_MOCK_NAME = 'virtual:___mock.js';
  * Rewrites CommonJS assignment (module.exports = ... or exports = ...) with mock wrapping.
  */
 export function convertCommonJS(ast: Program): 'module' | 'exports' | undefined {
-  let type: 'module' | 'exports' | undefined = undefined;
+  let type: 'module' | 'exports' | undefined;
   simple(ast, {
     AssignmentExpression(node: AssignmentExpression) {
       if (node.left.type === 'MemberExpression' && node.left.object.type === 'Identifier') {
@@ -45,7 +45,9 @@ function extractPatternNames(pattern: Pattern): string[] {
       return [pattern.name];
     case 'ObjectPattern':
       return pattern.properties.flatMap((prop) =>
-        prop.type === 'RestElement' ? extractPatternNames(prop.argument) : extractPatternNames(prop.value)
+        prop.type === 'RestElement'
+          ? extractPatternNames(prop.argument)
+          : extractPatternNames(prop.value)
       );
     case 'ArrayPattern':
       return pattern.elements.flatMap((el) => (el ? extractPatternNames(el) : []));
@@ -125,8 +127,8 @@ export function removeExport(ast: Program): Record<string, string> {
         node.declaration.type === 'FunctionDeclaration'
           ? { ...node.declaration, type: 'FunctionExpression' }
           : node.declaration.type === 'ClassDeclaration'
-          ? { ...node.declaration, type: 'ClassExpression' }
-          : node.declaration;
+            ? { ...node.declaration, type: 'ClassExpression' }
+            : node.declaration;
 
       exports[DEFAULT] = DEFAULT;
       return {

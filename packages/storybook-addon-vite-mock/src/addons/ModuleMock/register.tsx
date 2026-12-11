@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { JSONTree } from 'react-json-tree';
 import { AddonPanel } from 'storybook/internal/components';
-import { addons, types, useChannel } from 'storybook/manager-api';
-import { ADDON_ID, TAB_ID } from './types.js';
 import type { Addon_RenderOptions } from 'storybook/internal/types';
+import { addons, types, useChannel } from 'storybook/manager-api';
 import type { MockInstance } from 'storybook/test';
+import { ADDON_ID, TAB_ID } from './types.js';
 
 const theme = {
   scheme: 'custom',
@@ -38,7 +38,8 @@ const Panel = () => {
     <div>
       {mocks &&
         mocks.map(([name, mock], index) => (
-          <div key={name + index}>
+          // biome-ignore lint/suspicious/noArrayIndexKey: mock names may not be unique across entries
+          <div key={`${name}-${index}`}>
             <div style={{ padding: '4px 4px 0', color: 'green' }}>{name}</div>
             <div style={{ padding: '0 4px', color: 'blue', marginTop: '-4px' }}>
               <JSONTree data={mock} theme={theme} />

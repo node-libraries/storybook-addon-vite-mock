@@ -1,3 +1,3 @@
 export const getMessage = () => {
-  return "Before";
+  return 'Before';
 };
