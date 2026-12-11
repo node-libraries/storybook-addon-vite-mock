@@ -80,9 +80,13 @@ addons: [
   {
     name: 'storybook-addon-vite-mock',
     options: {
-      // Optional: restrict transformation to specific files
-      // include: ({ id }) => id.includes('/src/'),
-      exclude: ({ id }) => id.includes('.stories.'),
+      // Optional: restrict transformation to matching files (string, RegExp, array, or function)
+      // include: [/\/src\//],
+      exclude: [/\.stories\./],
+      // Optional: control mocking of node_modules (true | false | (string | RegExp)[])
+      // mockNodeModules: ['react'],
+      // Optional: additional package names/prefixes to exclude
+      // ignoredPackages: ['heavy-vendor-lib'],
       // Optional: AST-based exclusion
       // excludeFromAst: ({ id, code, ast }) => false,
       // Optional: dump transformed files for debugging
@@ -136,7 +140,7 @@ export const CustomGreeting = meta.story({
 | `render(parameters, args?)` | Forces a re-render of the story component, optionally with updated `args`. |
 | `resetMock(parameters)` | Calls `mockReset()` on all mocks registered for the current story. |
 | `clearMock(parameters)` | Calls `mockClear()` on all mocks registered for the current story. |
-| `AddonOptions` | Type definition for plugin options (`include`, `exclude`, `excludeFromAst`, `debugPath`). |
+| `AddonOptions` | Type definition for plugin options (`include`, `exclude`, `excludeFromAst`, `mockNodeModules`, `ignoredPackages`, `debugPath`). |
 | `PreviewAddonOptions` | Type definition for CSF 4 preview addon options (`nodeInfo`). |
 
 ## Samples & Demo

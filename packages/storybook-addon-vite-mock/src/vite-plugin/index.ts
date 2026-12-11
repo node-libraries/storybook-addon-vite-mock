@@ -14,6 +14,13 @@ import {
   toAst,
 } from './ast.js';
 import {
+  createPackageMatcher,
+  DEFAULT_IGNORED_PACKAGES,
+  isExcludedByNodeModulesPolicy,
+  matchesFilter,
+} from './filter.js';
+
+import {
   convertCommonJS,
   convertPrivate,
   DEFAULT,
@@ -27,11 +34,9 @@ const RESOLVED_VIRTUAL_MOCK_ID = `\0${VIRTUAL_MOCK_NAME}`;
 export type Options = AddonOptions;
 
 /**
- * Built-in patterns for modules that should never be transformed by this plugin:
+ * Built-in patterns for non-package modules that should never be transformed by this plugin:
  * - Virtual modules
  * - Vite internal endpoints & clients
- * - Pre-bundled dependencies (deps/) & cache directories
- * - Storybook internals & Vite plugins
  * - Story files & Storybook configs
  */
 export const DEFAULT_IGNORED_PATTERNS: RegExp[] = [
@@ -43,9 +48,6 @@ export const DEFAULT_IGNORED_PATTERNS: RegExp[] = [
   /\?raw/,
   /\?url/,
   /__vitest_browser__/,
-  /[\\/]axe-core[\\/]/,
-  /[\\/]node_modules[\\/](?:@vitejs[\\/]|vite-plugin-|@storybook[\\/]|storybook[\\/]|@vitest[\\/]|vitest[\\/]|storybook-addon-vite-mock[\\/]|msw[\\/]|msw-storybook-addon[\\/])/,
-  /[\\/]node_modules[\\/]\.pnpm[\\/](?:@storybook\+|storybook@|@vitest\+|vitest@|vite-plugin-storybook|storybook-addon-vite-mock@|msw@|msw-storybook-addon@)/,
   /[\\/]packages[\\/]storybook-addon-vite-mock[\\/]dist[\\/]/,
   /\.stories\.[^.]+$/,
   /[\\/]\.storybook[\\/]/,
@@ -113,7 +115,12 @@ function buildMockInjections(
  * Vite plugin for storybook-addon-vite-mock.
  */
 export const viteMockPlugin = (props?: Options): Plugin => {
-  const { debugPath, include, exclude, excludeFromAst } = props ?? {};
+  const { debugPath, include, exclude, excludeFromAst, mockNodeModules, ignoredPackages } =
+    props ?? {};
+  const isIgnoredPackage = createPackageMatcher([
+    ...DEFAULT_IGNORED_PACKAGES,
+    ...(ignoredPackages ?? []),
+  ]);
 
   if (debugPath) {
     if (fs.existsSync(debugPath)) {
@@ -143,8 +150,10 @@ export const viteMockPlugin = (props?: Options): Plugin => {
         !id.match(/\.(ts|js|tsx|jsx)(\?.*)?$/) ||
         id === VIRTUAL_MOCK_NAME ||
         DEFAULT_IGNORED_PATTERNS.some((pattern) => pattern.test(id)) ||
-        (include && !include({ id, code })) ||
-        exclude?.({ id, code })
+        isIgnoredPackage({ id, code }) ||
+        isExcludedByNodeModulesPolicy(mockNodeModules, { id, code }) ||
+        (include && !matchesFilter(include, { id, code })) ||
+        matchesFilter(exclude, { id, code })
       ) {
         return null;
       }
@@ -225,4 +234,5 @@ export const viteMockPlugin = (props?: Options): Plugin => {
 };
 
 export * from './ast.js';
+export * from './filter.js';
 export * from './transform.js';

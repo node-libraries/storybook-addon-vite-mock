@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { viteMockPlugin } from '../src/vite-plugin/index.js';
+import { extractPackageName, viteMockPlugin } from '../src/vite-plugin/index.js';
 
 const runTransform = (code: string, id = '/project/src/sample.ts', options = {}) => {
   const plugin = viteMockPlugin(options);
@@ -123,5 +123,72 @@ describe('viteMockPlugin', () => {
         excludeFromAst: ({ ast }: { ast: { body: unknown[] } }) => ast.body.length > 0,
       })
     ).toBeNull();
+  });
+
+  it('supports string, RegExp, and array patterns for include and exclude', () => {
+    const code = 'export const fn = () => 1;';
+    expect(runTransform(code, '/project/src/api/users.ts', { include: '/api/' })).not.toBeNull();
+    expect(runTransform(code, '/project/src/utils/math.ts', { include: '/api/' })).toBeNull();
+    expect(
+      runTransform(code, '/project/src/utils/math.ts', { include: ['/api/', /\/utils\//] })
+    ).not.toBeNull();
+    expect(runTransform(code, '/project/src/generated/a.ts', { exclude: /generated/ })).toBeNull();
+    expect(
+      runTransform(code, '/project/src/legacy/a.ts', { exclude: ['generated', /legacy/] })
+    ).toBeNull();
+  });
+
+  it('excludes custom ignoredPackages across npm, pnpm, and pre-bundled comment formats', () => {
+    const code = 'export const fn = () => 1;';
+    const options = { ignoredPackages: ['@chromatic-com/storybook', 'custom-addon'] };
+
+    expect(
+      runTransform(code, '/project/node_modules/@chromatic-com/storybook/dist/index.js', options)
+    ).toBeNull();
+    expect(
+      runTransform(
+        code,
+        '/project/node_modules/.pnpm/@chromatic-com+storybook@5.6.1/node_modules/@chromatic-com/storybook/dist/index.js',
+        options
+      )
+    ).toBeNull();
+    expect(
+      runTransform(
+        '// node_modules/.pnpm/custom-addon@1.0.0/index.js\nexport const fn = () => 1;',
+        '/project/node_modules/.cache/deps/chunk.js',
+        options
+      )
+    ).toBeNull();
+  });
+
+  it('supports mockNodeModules policy (false and allowlist)', () => {
+    const code = 'export const useMemo = () => 1;';
+    expect(
+      runTransform(code, '/project/node_modules/react/index.js', { mockNodeModules: false })
+    ).toBeNull();
+    expect(runTransform(code, '/project/src/app.ts', { mockNodeModules: false })).not.toBeNull();
+    expect(
+      runTransform(code, '/project/node_modules/react/index.js', { mockNodeModules: ['react'] })
+    ).not.toBeNull();
+    expect(
+      runTransform(code, '/project/node_modules/lodash/index.js', { mockNodeModules: ['react'] })
+    ).toBeNull();
+  });
+});
+
+describe('extractPackageName', () => {
+  it('extracts package names from addon strings, objects, and resolved paths', () => {
+    expect(extractPackageName('@storybook/addon-docs')).toBe('@storybook/addon-docs');
+    expect(extractPackageName({ name: '@chromatic-com/storybook/preset' })).toBe(
+      '@chromatic-com/storybook'
+    );
+    expect(extractPackageName('msw-storybook-addon/preview')).toBe('msw-storybook-addon');
+    expect(
+      extractPackageName(
+        '/project/node_modules/.pnpm/my-addon@1.0.0/node_modules/my-addon/preset.js'
+      )
+    ).toBe('my-addon');
+    expect(extractPackageName('./local-addon')).toBeUndefined();
+    expect(extractPackageName('/abs/path/to/local-addon.ts')).toBeUndefined();
   });
 });
